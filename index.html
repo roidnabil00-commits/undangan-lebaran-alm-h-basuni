@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Silaturahmi – Keluarga Besar Alm. H. Basuni</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;
+  --emerald:#1A4A3A;--emerald-light:#2D7A5A;
+  --cream:#FDF8EE;--cream-dark:#F0E8D0;
+  --text-dark:#1C1008;--text-mid:#4A3520;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);font-family:'Poppins',sans-serif;color:var(--text-dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ══ MUSIC PLAYER ══ */
+#music-btn{
+  position:fixed;bottom:18px;right:14px;z-index:1000;
+  background:var(--emerald);border:2px solid var(--gold);border-radius:50px;
+  padding:9px 14px 9px 11px;display:flex;align-items:center;gap:7px;
+  cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.38);
+  transition:transform .25s;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+#music-btn:active{transform:scale(.94);}
+.music-icon{font-size:1.2rem;}
+.music-icon.spin{animation:spinIcon 2s linear infinite;}
+@keyframes spinIcon{to{transform:rotate(360deg);}}
+.music-label{color:var(--gold-light);font-size:.7rem;font-weight:600;letter-spacing:.08em;white-space:nowrap;}
+.music-bars{display:flex;gap:2px;align-items:flex-end;height:13px;}
+.music-bars span{display:block;width:3px;background:var(--gold);border-radius:2px;min-height:3px;}
+.music-bars.playing span:nth-child(1){animation:bar1 .6s ease-in-out infinite alternate;}
+.music-bars.playing span:nth-child(2){animation:bar2 .4s ease-in-out infinite alternate;}
+.music-bars.playing span:nth-child(3){animation:bar3 .7s ease-in-out infinite alternate;}
+.music-bars.playing span:nth-child(4){animation:bar4 .5s ease-in-out infinite alternate;}
+@keyframes bar1{from{height:3px}to{height:12px}}
+@keyframes bar2{from{height:7px}to{height:4px}}
+@keyframes bar3{from{height:4px}to{height:11px}}
+@keyframes bar4{from{height:9px}to{height:3px}}
+
+/* ══ PARTICLES ══ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:.5;}90%{opacity:.2;}100%{transform:translateY(-10vh) rotate(720deg);opacity:0;}}
+
+/* ══ HERO ══ */
+#hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:72px 18px 82px;
+  background:radial-gradient(ellipse at 50% 0%,#2D6B4A 0%,var(--emerald) 55%,#0D2318 100%);
+  overflow:hidden;
+}
+.moon{
+  position:absolute;top:24px;right:16px;
+  width:65px;height:65px;border-radius:50%;
+  background:var(--gold-light);
+  box-shadow:0 0 28px 9px rgba(201,168,76,.5),0 0 65px 22px rgba(201,168,76,.15);
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+.moon::after{content:'';position:absolute;top:-5px;left:10px;width:58px;height:58px;border-radius:50%;background:#1A4A3A;}
+@keyframes moonGlow{from{box-shadow:0 0 28px 9px rgba(201,168,76,.5),0 0 65px 22px rgba(201,168,76,.15);}to{box-shadow:0 0 48px 16px rgba(232,201,122,.7),0 0 95px 38px rgba(201,168,76,.25);}}
+.lantern{position:absolute;animation:swing 5s ease-in-out infinite;transform-origin:top center;}
+.lantern svg{filter:drop-shadow(0 0 11px rgba(201,168,76,.8));}
+.lantern-l{top:0;left:3%;animation-delay:-.8s;}
+.lantern-r{top:0;right:3%;}
+@keyframes swing{0%,100%{transform:rotate(-10deg);}50%{transform:rotate(10deg);}}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+
+.ornament{display:flex;align-items:center;gap:10px;margin:11px auto;justify-content:center;}
+.ornament span{display:block;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.ornament span.long{width:55px;}
+.ornament span.short{width:20px;}
+.ornament .diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:rotate(45deg) scale(1);}50%{transform:rotate(45deg) scale(1.5);}}
+
+.arabic-top{font-family:'Amiri',serif;font-size:clamp(1.6rem,7vw,3rem);color:var(--gold-light);line-height:1.4;text-shadow:0 2px 18px rgba(201,168,76,.5);opacity:0;animation:fadeDown .9s .2s ease forwards;}
+.hero-tag{font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:11px;opacity:0;animation:fadeDown .9s .5s ease forwards;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,9vw,3.8rem);color:#fff;line-height:1.2;margin:5px 0 4px;opacity:0;animation:fadeDown .9s .7s ease forwards;}
+.hero-title em{color:var(--gold-light);font-style:italic;}
+.hero-subtitle{font-family:'Playfair Display',serif;font-size:clamp(1rem,4.5vw,1.9rem);color:var(--cream-dark);opacity:0;animation:fadeDown .9s .9s ease forwards;}
+.hero-name{margin-top:16px;font-size:clamp(.86rem,3.8vw,1.08rem);color:var(--cream);opacity:0;animation:fadeDown .9s 1.1s ease forwards;line-height:1.7;}
+.hero-name strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(1.35rem,6.5vw,2.3rem);color:var(--gold-light);text-shadow:0 0 28px rgba(201,168,76,.5);}
+.scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.38);font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;animation:fadeIn 1s 2s ease forwards;opacity:0;}
+.scroll-hint .arrow{animation:bounce 1.6s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ══ SECTIONS ══ */
+section{position:relative;z-index:1;}
+.section-inner{max-width:800px;margin:0 auto;padding:52px 16px;}
+.section-badge{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--emerald);font-size:.63rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 15px;border-radius:100px;margin-bottom:11px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.45rem,6vw,2.4rem);color:var(--emerald);margin-bottom:7px;line-height:1.25;}
+.section-title em{color:var(--gold-dark);font-style:italic;}
+
+/* ══ ABOUT ══ */
+#about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start;margin-top:26px;}
+@media(min-width:580px){.about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:34px;}}
+.photo-frame{position:relative;}
+.frame-border{position:absolute;inset:-9px;border:2px solid var(--gold);border-radius:10px;animation:rotateBorder 9s linear infinite;background:conic-gradient(from 0deg,transparent 70%,var(--gold-light) 80%,transparent 90%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;}
+@keyframes rotateBorder{to{transform:rotate(360deg);}}
+
+/* FOTO UTAMA — real image */
+.photo-real{
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:8px;
+  overflow:hidden;
+  position:relative;
+}
+.photo-real img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+}
+.photo-real-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(0deg,rgba(10,26,16,.92) 0%,transparent 100%);
+  padding:20px 14px 14px;
+  text-align:center;
+}
+.photo-real-caption strong{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;
+  color:var(--gold-light);
+}
+.photo-real-caption small{
+  font-size:.7rem;
+  color:rgba(255,255,255,.55);
+  letter-spacing:.08em;
+}
+
+.about-text p{color:var(--text-mid);line-height:1.9;margin-bottom:13px;font-size:.91rem;}
+.about-text .quote{border-left:3px solid var(--gold);padding-left:15px;margin:18px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.02rem;color:var(--emerald);}
+
+/* ══ EVENT ══ */
+#event{background:linear-gradient(180deg,var(--cream-dark) 0%,var(--cream) 100%);}
+.event-card{background:var(--emerald);border-radius:20px;padding:32px 20px;text-align:center;position:relative;overflow:hidden;margin-top:26px;box-shadow:0 22px 65px rgba(26,74,58,.25);}
+.event-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(201,168,76,.2) 0%,transparent 65%);pointer-events:none;}
+.event-date-display{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+.date-box{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:12px;padding:11px 14px;min-width:76px;flex:1;max-width:115px;}
+.date-box .num{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,5vw,2.4rem);color:var(--gold-light);line-height:1.1;}
+.date-box .lbl{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px;}
+.date-sep{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);}
+.event-title{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,5.5vw,2.1rem);color:#fff;margin-bottom:7px;}
+.event-detail{font-size:.88rem;color:rgba(255,255,255,.75);margin-bottom:5px;}
+.event-detail strong{color:var(--gold-light);}
+.countdown{display:flex;justify-content:center;gap:9px;margin:26px 0;}
+.cd-block{background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:11px 8px;flex:1;max-width:72px;text-align:center;}
+.cd-num{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5.5vw,2.1rem);color:var(--gold-light);display:block;transition:transform .22s;}
+.cd-lbl{font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+
+/* ══ GALLERY LEBARAN AESTHETIC ══ */
+#gallery{background:var(--cream);}
+.gallery-intro{color:var(--text-mid);font-size:.88rem;line-height:1.8;margin-top:7px;font-style:italic;}
+.gallery-masonry{columns:2;column-gap:11px;margin-top:22px;}
+@media(min-width:500px){.gallery-masonry{columns:3;column-gap:13px;}}
+
+.gallery-card{
+  break-inside:avoid;margin-bottom:13px;border-radius:16px;overflow:hidden;
+  position:relative;cursor:pointer;background:var(--emerald);
+  box-shadow:0 5px 20px rgba(26,74,58,.2);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gallery-card:active{transform:scale(.97);}
+@media(hover:hover){.gallery-card:hover{transform:scale(1.03);box-shadow:0 16px 46px rgba(26,74,58,.3);z-index:2;}}
+
+/* Real photo inside gallery */
+.gc-photo{
+  width:100%;
+  display:block;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  object-position:center;
+}
+.gc-photo-tall{aspect-ratio:3/4;}
+
+/* Placeholder fallback (if no photo) */
+.gc-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;background:linear-gradient(155deg,var(--emerald),#2D7A5A);min-height:130px;position:relative;overflow:hidden;}
+.gc-inner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L21.5 18.5L40 20L21.5 21.5L20 40L18.5 21.5L0 20L18.5 18.5Z' fill='%23C9A84C' fill-opacity='0.065'/%3E%3C/svg%3E");background-size:38px;}
+.gc-icon{font-size:clamp(1.9rem,5.5vw,2.6rem);margin-bottom:7px;position:relative;z-index:1;}
+.gc-placeholder-label{color:rgba(255,255,255,.5);font-size:.68rem;position:relative;z-index:1;text-align:center;}
+
+/* Caption estetik Lebaran */
+.gc-caption{background:linear-gradient(135deg,#0F2E1E,#1A4A3A);padding:11px 13px;position:relative;}
+.gc-caption::before{content:'';position:absolute;top:0;left:12px;right:12px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.38),transparent);}
+.gc-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.68rem,2.4vw,.79rem);color:var(--gold-light);line-height:1.5;text-align:center;margin-bottom:4px;}
+.gc-subtext{font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.32);text-align:center;}
+
+/* ══ AGENDA ══ */
+#agenda{background:linear-gradient(180deg,#0D2318 0%,var(--emerald) 100%);}
+#agenda .section-title{color:var(--gold-light);}
+#agenda .section-title em{color:var(--cream);}
+.timeline{position:relative;margin-top:34px;padding-left:34px;}
+.timeline::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),transparent);}
+.tl-item{position:relative;margin-bottom:26px;opacity:0;transform:translateX(-16px);transition:opacity .5s,transform .5s;}
+.tl-item.visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-28px;top:5px;width:11px;height:11px;background:var(--gold);border-radius:50%;border:3px solid var(--emerald);box-shadow:0 0 0 3px var(--gold);}
+.tl-time{font-size:.64rem;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;margin-bottom:2px;}
+.tl-title{font-family:'Playfair Display',serif;font-size:1.02rem;color:#fff;margin-bottom:2px;}
+.tl-desc{font-size:.82rem;color:rgba(255,255,255,.58);line-height:1.7;}
+
+/* ══ LOCATION ══ */
+#location{background:var(--cream-dark);}
+.loc-card{background:var(--emerald);border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr;gap:22px;align-items:center;margin-top:26px;box-shadow:0 16px 50px rgba(26,74,58,.2);}
+@media(min-width:560px){.loc-card{grid-template-columns:1fr 1fr;}}
+.loc-map{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#1A3A2A;display:flex;align-items:center;justify-content:center;}
+.map-placeholder{display:flex;flex-direction:column;align-items:center;color:rgba(255,255,255,.55);gap:9px;text-align:center;padding:14px;font-size:.8rem;}
+.map-icon{font-size:2.4rem;}
+.loc-info h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--gold-light);margin-bottom:9px;line-height:1.3;}
+.loc-info p{color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:8px;font-size:.86rem;}
+.address-detail{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.28);border-radius:10px;padding:12px 14px;margin-top:11px;}
+.btn-map{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--emerald);padding:9px 18px;border-radius:100px;font-size:.8rem;font-weight:700;text-decoration:none;margin-top:13px;-webkit-tap-highlight-color:transparent;}
+@media(hover:hover){.btn-map:hover{opacity:.85;}}
+.btn-map:active{opacity:.8;}
+
+/* ══ RSVP ══ */
+#rsvp{background:var(--emerald);}
+#rsvp .section-title{color:var(--gold-light);}
+.rsvp-form{margin-top:26px;display:grid;gap:13px;}
+.form-row{display:grid;grid-template-columns:1fr;gap:13px;}
+@media(min-width:460px){.form-row{grid-template-columns:1fr 1fr;}}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.35);border-radius:10px;padding:12px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:.86rem;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;appearance:none;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.3);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.08);}
+.form-group select option{background:var(--emerald);}
+.form-group textarea{resize:vertical;min-height:82px;}
+.btn-submit{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:none;border-radius:100px;padding:14px 38px;font-family:'Poppins',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 7px 26px rgba(201,168,76,.3);align-self:center;justify-self:center;margin-top:5px;-webkit-tap-highlight-color:transparent;}
+.btn-submit:active{transform:scale(.97);}
+@media(hover:hover){.btn-submit:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(201,168,76,.44);}}
+.rsvp-list{margin-top:30px;background:rgba(0,0,0,.14);border-radius:16px;padding:18px;}
+.rsvp-list h4{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--gold-light);margin-bottom:11px;border-bottom:1px solid rgba(201,168,76,.2);padding-bottom:8px;}
+.rsvp-entry{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.rsvp-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.9rem;color:var(--emerald);font-weight:700;flex-shrink:0;}
+.rsvp-info{flex:1;min-width:0;}
+.rsvp-info strong{display:block;color:#fff;font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rsvp-info small{color:rgba(255,255,255,.48);font-size:.73rem;}
+.rsvp-info .rsvp-msg{color:rgba(255,255,255,.42);font-size:.74rem;margin-top:2px;font-style:italic;}
+.rsvp-badge{padding:3px 9px;border-radius:100px;font-size:.63rem;font-weight:700;white-space:nowrap;flex-shrink:0;}
+.badge-hadir{background:rgba(100,200,100,.2);color:#7EE09A;}
+.badge-mewakili{background:rgba(201,168,76,.2);color:var(--gold-light);}
+.badge-tidak{background:rgba(255,100,100,.15);color:#FF9A9A;}
+
+/* ══ FOOTER ══ */
+footer{background:#0A1A10;text-align:center;padding:42px 18px;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,.1) 0%,transparent 65%);}
+.footer-arabic{font-family:'Amiri',serif;font-size:clamp(1.4rem,5vw,1.9rem);color:var(--gold);margin-bottom:7px;position:relative;}
+.footer-sub{color:rgba(255,255,255,.38);font-size:.78rem;line-height:1.9;position:relative;}
+.footer-sub strong{color:var(--gold-light);}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--emerald);border:1px solid var(--gold);color:#fff;padding:12px 18px;border-radius:12px;font-size:.82rem;box-shadow:0 9px 32px rgba(0,0,0,.3);opacity:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .4s;z-index:999;white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ══ AUTOPLAY NOTICE ══ */
+#autoplay-notice{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:rgba(26,74,58,.95);border:1px solid var(--gold);
+  color:var(--gold-light);font-size:.78rem;padding:10px 18px;
+  border-radius:50px;z-index:1001;white-space:nowrap;
+  display:none;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+  animation:fadeIn .5s ease;
+}
+
+@supports(padding:env(safe-area-inset-bottom)){
+  #music-btn{bottom:calc(14px + env(safe-area-inset-bottom));}
+}
+</style>
+</head>
+<body>
+
+
+<audio id="bg-music" loop preload="auto">
+  <source src="lebaran.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Autoplay notice -->
+<div id="autoplay-notice">🎵 Tap di mana saja untuk memutar musik</div>
+
+<!-- Music control button -->
+<div id="music-btn" onclick="toggleMusic()" role="button" aria-label="Putar/Jeda musik">
+  <span class="music-icon" id="music-icon">🎵</span>
+  <div class="music-bars" id="music-bars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <span class="music-label" id="music-label">Musik</span>
+</div>
+
+<div id="particles"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div id="stars"></div>
+  <div class="moon"></div>
+  <div class="lantern lantern-l">
+    <svg width="40" height="74" viewBox="0 0 40 74" fill="none">
+      <line x1="20" y1="0" x2="20" y2="9" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="20" cy="11" rx="6.5" ry="2.8" fill="#C9A84C"/>
+      <rect x="7" y="12" width="26" height="44" rx="6" fill="#C9A84C" opacity=".9"/>
+      <rect x="11" y="16" width="18" height="36" rx="4" fill="#E8C97A" opacity=".44"/>
+      <ellipse cx="20" cy="58" rx="6.5" ry="2.8" fill="#C9A84C"/>
+      <line x1="20" y1="61" x2="20" y2="68" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="20" cy="70" rx="3.2" ry="1.8" fill="#C9A84C" opacity=".65"/>
+    </svg>
+  </div>
+  <div class="lantern lantern-r">
+    <svg width="40" height="74" viewBox="0 0 40 74" fill="none">
+      <line x1="20" y1="0" x2="20" y2="9" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="20" cy="11" rx="6.5" ry="2.8" fill="#C9A84C"/>
+      <rect x="7" y="12" width="26" height="44" rx="6" fill="#C9A84C" opacity=".9"/>
+      <rect x="11" y="16" width="18" height="36" rx="4" fill="#E8C97A" opacity=".44"/>
+      <ellipse cx="20" cy="58" rx="6.5" ry="2.8" fill="#C9A84C"/>
+      <line x1="20" y1="61" x2="20" y2="68" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="20" cy="70" rx="3.2" ry="1.8" fill="#C9A84C" opacity=".65"/>
+    </svg>
+  </div>
+
+  <div class="arabic-top">بِسْمِ اللّهِ الرَّحْمَنِ الرَّحِيْمِ</div>
+  <div class="ornament"><span class="long"></span><div class="diamond"></div><span class="short"></span><div class="diamond"></div><span class="long"></span></div>
+  <p class="hero-tag">Undangan Silaturahmi Keluarga Besar</p>
+  <h1 class="hero-title"><em>Idul Fitri</em> 1447 H</h1>
+  <p class="hero-subtitle">2026 Masehi</p>
+  <div class="ornament"><span class="long"></span><div class="diamond"></div><span class="short"></span><div class="diamond"></div><span class="long"></span></div>
+  <div class="hero-name">
+    Keluarga Besar
+    <strong>Alm. H. Basuni</strong>
+    mengundang seluruh sanak saudara &amp; keluarga tercinta
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-badge">✦ Tentang Acara</span>
+      <h2 class="section-title">Momen <em>Berkah</em><br>Penuh Kebersamaan</h2>
+    </div>
+    <div class="about-grid">
+
+      <!-- FOTO UTAMA — utama1.jpg -->
+      <div class="photo-frame reveal">
+        <div class="frame-border"></div>
+        <div class="photo-real">
+          <img src="utama3.jpg" alt="Alm. H. Basuni"
+               onerror="this.parentElement.innerHTML='<div style=\'background:linear-gradient(135deg,#1A4A3A,#2D7A5A);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;\'><div style=\'font-size:56px;margin-bottom:10px;\'>🕌</div><strong style=\'color:#E8C97A;font-family:Playfair Display,serif;font-size:1.2rem;\'>Alm. H. Basuni</strong><p style=\'color:rgba(255,255,255,.6);font-size:.8rem;margin-top:8px;\'>Foto tidak ditemukan.<br>Letakkan utama1.jpg<br>di folder yang sama.</p></div>'">
+          <div class="photo-real-caption">
+            <strong>Alm. H. Basuni</strong>
+            <small>Yang senantiasa kami kenang &amp; doakan</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <p>Dengan penuh rasa syukur ke hadirat Allah SWT atas segala rahmat dan karunia-Nya, kami — seluruh keluarga besar <strong>Alm. H. Basuni</strong> — dengan segala kerendahan hati mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara <strong>Silaturahmi &amp; Halal Bihalal</strong> keluarga besar kami.</p>
+        <p>Idul Fitri adalah momen suci yang tak ternilai — saat kita saling memaafkan, mempererat tali persaudaraan, dan bersama-sama mengenang jasa beliau yang telah mendahului kita.</p>
+        <div class="quote">
+          "Sesungguhnya orang-orang mukmin itu bersaudara."<br>
+          <small>— QS. Al-Hujurat: 10</small>
+        </div>
+        <p>Mari kita jadikan pertemuan ini sebagai wujud cinta, doa, dan penghormatan kepada almarhum. Semoga Allah SWT merahmati dan menempatkan beliau di tempat terbaik di sisi-Nya. Aamiin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EVENT ══════════ -->
+<section id="event">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <span class="section-badge">✦ Detail Acara</span>
+      <h2 class="section-title">Waktu &amp; <em>Tempat</em></h2>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-date-display">
+        <div class="date-box"><div class="num">Sabtu</div><div class="lbl">Hari</div></div>
+        <div class="date-sep">·</div>
+        <div class="date-box"><div class="num">21</div><div class="lbl">Maret 2026</div></div>
+        <div class="date-sep">·</div>
+        <div class="date-box"><div class="num">1 Syawal</div><div class="lbl">1447 H</div></div>
+      </div>
+      <div class="ornament" style="margin:0 auto 16px"><span class="long" style="background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)"></span><div class="diamond"></div><span class="long" style="background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)"></span></div>
+      <h2 class="event-title">Halal Bihalal &amp; Silaturahmi</h2>
+      <p style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold-light);margin-top:4px;margin-bottom:14px;">Keluarga Besar Alm. H. Basuni</p>
+      <p class="event-detail">Pukul: <strong>08.00 WIB – Selesai</strong></p>
+      <p class="event-detail"><strong>Rumah Kediaman H. Oman Rohman</strong></p>
+      <p class="event-detail" style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:5px;">Cipanas Puncak Cianjur</p>
+      <div class="ornament" style="margin:16px auto"><span class="long" style="background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)"></span><div class="diamond"></div><span class="long" style="background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)"></span></div>
+      <p style="color:rgba(255,255,255,.5);font-size:.75rem;margin-bottom:9px;letter-spacing:.1em;text-transform:uppercase;">Menghitung hari menuju pertemuan kita</p>
+      <div class="countdown">
+        <div class="cd-block"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Hari</span></div>
+        <div class="cd-block"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Jam</span></div>
+        <div class="cd-block"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Menit</span></div>
+        <div class="cd-block"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Detik</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-badge">✦ Kenangan &amp; Foto</span>
+      <h2 class="section-title">Album <em>Keluarga</em></h2>
+      <p class="gallery-intro">Setiap foto menyimpan cerita — kenangan indah yang takkan pernah tergantikan.</p>
+    </div>
+    <div class="gallery-masonry reveal">
+
+      <!-- Card 1 — gua1.jpg -->
+      <div class="gallery-card">
+        <img class="gc-photo" src="gua1.jpg" alt="Foto Keluarga"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;">
+          <span class="gc-icon">📸</span>
+          <span class="gc-placeholder-label">gua1.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Keluarga adalah tempat pulang yang paling dirindukan."</p>
+          <p class="gc-subtext">✦ Silaturahmi 1447 H ✦</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — lebaran2.jpg (tall) -->
+      <div class="gallery-card">
+        <img class="gc-photo gc-photo-tall" src="lebaran2.jpg" alt="Momen Lebaran"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;min-height:190px;">
+          <span class="gc-icon">🌙</span>
+          <span class="gc-placeholder-label">lebaran2.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Taqabbalallahu minna wa minkum — semoga amal kita diterima."</p>
+          <p class="gc-subtext">✦ Idul Fitri 1447 H ✦</p>
+        </div>
+      </div>
+
+      <!-- Card 3 — utama2.jpg -->
+      <div class="gallery-card">
+        <img class="gc-photo" src="utama2.jpg" alt="Foto Keluarga"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;">
+          <span class="gc-icon">🤲</span>
+          <span class="gc-placeholder-label">utama2.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Doa anak yang shaleh adalah bekal terbaik untuk orang tua."</p>
+          <p class="gc-subtext">✦ Al-Fatihah ✦</p>
+        </div>
+      </div>
+
+      <!-- Card 4 — utama3.jpg (tall) -->
+      <div class="gallery-card">
+        <img class="gc-photo gc-photo-tall" src="utama1.jpg" alt="Foto Keluarga"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;min-height:170px;">
+          <span class="gc-icon">🏠</span>
+          <span class="gc-placeholder-label">utama3.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Rumah bukan sekadar bangunan — ia adalah cinta yang membumi."</p>
+          <p class="gc-subtext">✦ Kediaman Keluarga ✦</p>
+        </div>
+      </div>
+
+      <!-- Card 5 — utama4.jpg -->
+      <div class="gallery-card">
+        <img class="gc-photo" src="utama4.jpg" alt="Foto Bersama"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;">
+          <span class="gc-icon">👨‍👩‍👧‍👦</span>
+          <span class="gc-placeholder-label">utama4.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Bersama, kita lebih kuat. Bersama, kita satu keluarga."</p>
+          <p class="gc-subtext">✦ Keluarga Besar ✦</p>
+        </div>
+      </div>
+
+      <!-- Card 6 — utama2.jpg (variasi) -->
+      <div class="gallery-card">
+        <img class="gc-photo" src="utama1.jpg" alt="Kenangan Indah"
+             style="object-position:bottom center;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gc-inner" style="display:none;min-height:155px;">
+          <span class="gc-icon">⭐</span>
+          <span class="gc-placeholder-label">utama1.jpg</span>
+        </div>
+        <div class="gc-caption">
+          <p class="gc-quote">"Minal 'Aidin wal Faizin — kembali fitri, kembali suci."</p>
+          <p class="gc-subtext">✦ Mohon Maaf Lahir &amp; Batin ✦</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AGENDA ══════════ -->
+<section id="agenda">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-badge" style="background:rgba(201,168,76,.18);color:var(--gold-light);border:1px solid rgba(201,168,76,.32);">✦ Susunan Acara</span>
+      <h2 class="section-title">Agenda <em>Kegiatan</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">07.30 – 08.00</div><div class="tl-title">Registrasi &amp; Sambut Tamu</div><div class="tl-desc">Penerimaan tamu dan registrasi kehadiran seluruh anggota keluarga.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08.00 – 08.30</div><div class="tl-title">Pembukaan &amp; Sambutan</div><div class="tl-desc">Pembukaan dengan Basmalah, sambutan perwakilan keluarga, dan ucapan Selamat Idul Fitri.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">08.30 – 09.15</div><div class="tl-title">Taushiyah &amp; Do'a Bersama</div><div class="tl-desc">Ceramah singkat dan doa bersama untuk mengenang Alm. H. Basuni serta para arwah keluarga.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">09.15 – 11.30</div><div class="tl-title">Silaturahmi &amp; Salam-salaman</div><div class="tl-desc">Saling bersalaman, saling memaafkan, dan berbincang hangat antar keluarga dari berbagai daerah.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">11.30 – 13.00</div><div class="tl-title">Hiburan &amp; Makan Siang Bersama</div><div class="tl-desc">Hiburan seru, game anak-anak, dan makan siang bersama seluruh keluarga.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">13.00 – 13.30</div><div class="tl-title">Pembagian THR &amp; Shalat Dhuhur</div><div class="tl-desc">Pembagian THR untuk anak-anak dan shalat Dhuhur berjamaah bersama seluruh keluarga.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">13.30 – Selesai</div><div class="tl-title">Foto Bersama &amp; Penutupan</div><div class="tl-desc">Sesi foto bersama keluarga besar, arisan, pembagian panitia tahun depan, dan penutupan dengan doa.</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════ RSVP ══════════ -->
+<section id="rsvp">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center">
+      <span class="section-badge" style="background:rgba(201,168,76,.18);color:var(--gold-light);border:1px solid rgba(201,168,76,.32);">✦ Konfirmasi Kehadiran</span>
+      <h2 class="section-title">RSVP <em>Kehadiran</em></h2>
+      <p style="color:rgba(255,255,255,.52);margin-top:7px;font-size:.85rem;">Mohon konfirmasi kehadiran agar kami dapat mempersiapkan dengan sebaik-baiknya.</p>
+    </div>
+    <form class="rsvp-form reveal" id="rsvpForm" onsubmit="handleRSVP(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Nama Lengkap *</label><input type="text" id="rsvp-name" placeholder="Nama Anda..." required autocomplete="name"></div>
+        <div class="form-group"><label>Cabang Keluarga</label><input type="text" id="rsvp-family" placeholder="Contoh: Kel. Bapak Ahmad"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Jumlah Hadir</label><select id="rsvp-count"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5+ orang</option></select></div>
+        <div class="form-group"><label>Status Kehadiran *</label><select id="rsvp-status"><option value="hadir">Insya Allah Hadir ✓</option><option value="mewakili">Diwakilkan</option><option value="tidak">Berhalangan Hadir</option></select></div>
+      </div>
+      <div class="form-group"><label>Pesan / Do'a (opsional)</label><textarea id="rsvp-msg" placeholder="Tuliskan pesan, ucapan, atau do'a untuk keluarga..."></textarea></div>
+      <button type="submit" class="btn-submit">✦ Kirim Konfirmasi ✦</button>
+    </form>
+    <div class="rsvp-list reveal">
+      <h4>🌙 Yang Sudah Konfirmasi Hadir</h4>
+      <div id="rsvp-entries">
+        <div class="rsvp-entry"><div class="rsvp-avatar">A</div><div class="rsvp-info"><strong>Keluarga Irsyad Said & Wawah Basuni</strong><small> sekeluarga· </small><p class="rsvp-msg">"Insya Allah kami sekeluarga hadir. Semoga acara lancar."</p></div><span class="rsvp-badge badge-hadir">Hadir</span></div>
+        <div class="rsvp-entry"><div class="rsvp-avatar">S</div><div class="rsvp-info"><strong>Keluarga Sopyan Basuri & Istri</strong><small>Sekeluarga· </small></div><span class="rsvp-badge badge-hadir">Hadir</span></div>
+        <div class="rsvp-entry"><div class="rsvp-avatar">M</div><div class="rsvp-info"><strong>Keluarga Supriadi & Istri </strong><small>Sekeluarga. </small></div><span class="rsvp-badge badge-mewakili">Hadir</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-arabic">تَقَبَّلَ اللّهُ مِنَّا وَمِنْكُمْ</div>
+  <p style="color:rgba(255,255,255,.42);font-size:.8rem;margin-bottom:12px;font-style:italic;position:relative;">Taqabbalallahu minna wa minkum — Semoga Allah menerima amal ibadah kita semua</p>
+  <div class="ornament" style="justify-content:center;margin:12px 0;"><span class="long"></span><div class="diamond"></div><span class="long"></span></div>
+  <div class="footer-sub">
+    <strong>Keluarga Besar Alm. H. Basuni</strong><br>
+    Mengucapkan Selamat Hari Raya Idul Fitri 1447 H / 2026 M<br>
+    <em>Minal 'Aidin wal Faizin · Mohon Maaf Lahir dan Batin</em>
+  </div>
+  <div style="margin-top:22px;color:rgba(255,255,255,.12);font-size:.66rem;position:relative;">Dibuat dengan ❤️ untuk keluarga tercinta</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ PARTICLES
+const pWrap=document.getElementById('particles');
+for(let i=0;i<22;i++){
+  const p=document.createElement('div');p.className='particle';
+  const sz=Math.random()*5+3;
+  const cols=['rgba(201,168,76,.55)','rgba(232,201,122,.45)','rgba(255,255,255,.22)'];
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*3)]};animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*10}s;`;
+  pWrap.appendChild(p);
+}
+// ══ STARS
+const starWrap=document.getElementById('stars');
+for(let i=0;i<68;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2.4+.7;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*5}s;`;
+  starWrap.appendChild(s);
+}
+
+// ══ COUNTDOWN — Target: Sabtu 21 Maret 2026 08:00 WIB (UTC+7)
+const EVENT_DATE=new Date('2026-03-21T08:00:00+07:00');
+function tick(){
+  const diff=EVENT_DATE-Date.now();
+  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  const pad=n=>String(n).padStart(2,'0');
+  [['cd-d',d],['cd-h',h],['cd-m',m],['cd-s',s]].forEach(([id,v])=>{
+    const el=document.getElementById(id),nv=pad(v);
+    if(el.textContent!==nv){el.style.transform='scale(1.3)';el.textContent=nv;setTimeout(()=>el.style.transform='',220);}
+  });
+}
+tick();setInterval(tick,1000);
+
+// ══ SCROLL REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const tlObs=new IntersectionObserver(e=>{e.forEach((x,i)=>{if(x.isIntersecting)setTimeout(()=>x.target.classList.add('visible'),i*95);});},{threshold:.12});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+
+// ══ MUSIC — AUTOPLAY
+let playing=false;
+const audio=document.getElementById('bg-music');
+const icon=document.getElementById('music-icon');
+const lbl=document.getElementById('music-label');
+const bars=document.getElementById('music-bars');
+const notice=document.getElementById('autoplay-notice');
+audio.volume=0.35;
+
+function setPlaying(state){
+  playing=state;
+  icon.textContent=state?'🎶':'🎵';
+  state?icon.classList.add('spin'):icon.classList.remove('spin');
+  state?bars.classList.add('playing'):bars.classList.remove('playing');
+  lbl.textContent=state?'Pause':'Musik';
+}
+
+function tryAutoplay(){
+  audio.src='lebaran.mp3';
+  const p=audio.play();
+  if(p!==undefined){
+    p.then(()=>{
+      setPlaying(true);
+    }).catch(()=>{
+      // Browser block autoplay — tampilkan notice, tunggu interaksi user
+      notice.style.display='block';
+      setTimeout(()=>notice.style.display='none',5000);
+    });
+  }
+}
+
+// Coba autoplay saat halaman load
+window.addEventListener('load',()=>{
+  setTimeout(tryAutoplay, 800); // delay sedikit supaya smooth
+});
+
+// Jika browser blokir: autoplay saat user pertama kali sentuh/klik layar
+let userInteracted=false;
+function onFirstInteract(){
+  if(userInteracted)return;
+  userInteracted=true;
+  if(!playing){
+    audio.play().then(()=>setPlaying(true)).catch(()=>{});
+  }
+  notice.style.display='none';
+  document.removeEventListener('touchstart',onFirstInteract);
+  document.removeEventListener('click',onFirstInteract);
+}
+document.addEventListener('touchstart',onFirstInteract,{passive:true});
+document.addEventListener('click',onFirstInteract);
+
+// Toggle via tombol
+function toggleMusic(){
+  if(playing){audio.pause();setPlaying(false);}
+  else{
+    audio.src='lebaran.mp3';
+    audio.play().then(()=>setPlaying(true)).catch(()=>showToast('⚠️ Tidak dapat memutar musik.'));
+  }
+}
+
+// ══ TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ══ RSVP
+function handleRSVP(e){
+  e.preventDefault();
+  const name=document.getElementById('rsvp-name').value.trim();
+  const family=document.getElementById('rsvp-family').value.trim();
+  const count=document.getElementById('rsvp-count').value;
+  const status=document.getElementById('rsvp-status').value;
+  const msg=document.getElementById('rsvp-msg').value.trim();
+  if(!name)return;
+  const badges={hadir:'badge-hadir',mewakili:'badge-mewakili',tidak:'badge-tidak'};
+  const labels={hadir:'Hadir',mewakili:'Mewakili',tidak:'Berhalangan'};
+  const entry=document.createElement('div');
+  entry.className='rsvp-entry';
+  entry.style.animation='fadeUp .5s ease forwards';
+  entry.innerHTML=`<div class="rsvp-avatar">${name[0].toUpperCase()}</div><div class="rsvp-info"><strong>${name}</strong><small>${count} orang${family?' · '+family:''}</small>${msg?`<p class="rsvp-msg">"${msg}"</p>`:''}</div><span class="rsvp-badge ${badges[status]}">${labels[status]}</span>`;
+  document.getElementById('rsvp-entries').prepend(entry);
+  document.getElementById('rsvpForm').reset();
+  showToast('✅ Konfirmasi diterima! Jazakallahu khairan.');
+}
+
+// ══ GALLERY RIPPLE
+document.querySelectorAll('.gallery-card').forEach(card=>{
+  card.addEventListener('click',function(e){
+    const r=document.createElement('span');
+    const rect=this.getBoundingClientRect();
+    r.style.cssText=`position:absolute;border-radius:50%;background:rgba(201,168,76,.2);width:0;height:0;left:${e.clientX-rect.left}px;top:${e.clientY-rect.top}px;transform:translate(-50%,-50%);animation:ripple .65s ease-out forwards;pointer-events:none;z-index:5;`;
+    this.appendChild(r);setTimeout(()=>r.remove(),700);
+  });
+});
+const ks=document.createElement('style');
+ks.textContent='@keyframes ripple{to{width:210px;height:210px;opacity:0}}';
+document.head.appendChild(ks);
+</script>
+</body>
+</html>
